@@ -6,9 +6,9 @@ y conductor, control de caución y licencia, mantenciones,
 vencimientos legales y combustible. Requerimiento de la Sección Servicios Generales
 (GEFA), elaborado por la Unidad de Información y Análisis (UIA).
 
-**Ver la maqueta:** https://alvarozvjac.github.io/coipo_gestion_flota_vehiculos/
+**Ver la maqueta:** https://alvarozvprofile.github.io/coipo_gestion_flota_vehiculos/
 
-**Ver la versión 4 (incorpora la auditoría del ERS):** https://alvarozvjac.github.io/coipo_gestion_flota_vehiculos/v4/
+**Ver la versión 4 (incorpora la auditoría del ERS):** https://alvarozvprofile.github.io/coipo_gestion_flota_vehiculos/v4/
 
 > Demostración no operacional. Los vehículos y sus vencimientos son datos reales de
 > Oficina Central (planilla de mantenciones al 28-09-2026), con los números de motor y
@@ -110,3 +110,28 @@ Documento de referencia: Informe Técnico y Especificación de Requerimientos de
 INF-LOG-TI-2026-V1 (Departamento de Servicios y Logística, 15-10-2026), con el Prototipo
 Pool de Vehículos V7 y los comprobantes de salida de GESAD. Estándar de interfaz:
 `identidad/ESTANDAR_UI.md` de coipo_master_produccion.
+
+## De la maqueta a la aplicación
+
+Este repositorio es la **maqueta validada por el cliente**, no la aplicación. Por eso no
+lleva `.semilla`, `CONSTRUCCION.md`, CI ni hooks de la fábrica: los jueces de
+`coipo_jueces` lo marcan como `NO_APLICA` o `SIN_EVALUAR`, y eso es lo esperado. Esas
+piezas nacen en el repositorio de la aplicación, que se siembra a partir de esta
+maqueta (`docs/COMO-USAR-LA-FABRICA.md` y `prompts/06-portar-una-maqueta.md` de
+coipo_master_produccion):
+
+```
+python ../coipo_master_produccion/semilla/sembrar.py --destino . --gerencia 7_FINANZAS \
+  --maqueta <url de este repositorio> --commit <commit validado>
+```
+
+| Dato para `insumos/02-APROBADO.md` de la aplicación | Valor |
+|---|---|
+| Versión que se porta | `v4/index.html` (la v3 de la raíz queda como referencia) |
+| Último commit de la v4 | `bff6570` (12-11-2026) |
+| Commit validado por GEFA | **Pendiente de confirmar** con la contraparte antes de sembrar |
+
+Al portar, los vehículos y vencimientos reales de Oficina Central no pasan a la
+aplicación: se reemplazan por datos sintéticos en `datos_prueba/`, o se declara su
+anonimización con autorización escrita del dueño del dato
+(`docs/DATOS_DE_PRUEBA.md` de coipo_master_produccion).
