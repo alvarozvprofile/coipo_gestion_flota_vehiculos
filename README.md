@@ -10,6 +10,8 @@ vencimientos legales y combustible. Requerimiento de la Sección Servicios Gener
 
 **Ver la versión 4 (incorpora la auditoría del ERS):** https://alvarozvprofile.github.io/coipo_gestion_flota_vehiculos/v4/
 
+**Ver la versión 5 (rediseño visual de la v4):** https://alvarozvprofile.github.io/coipo_gestion_flota_vehiculos/v5/
+
 > Demostración no operacional. Los vehículos y sus vencimientos son datos reales de
 > Oficina Central (planilla de mantenciones al 28-09-2026), con los números de motor y
 > chasis enmascarados. Personas, RUT, pólizas y cargas de combustible son ficticios
@@ -17,6 +19,26 @@ vencimientos legales y combustible. Requerimiento de la Sección Servicios Gener
 > validar el flujo y el alcance con la contraparte y el Departamento de Informática.
 
 **Vista celular:** en computador, el botón flotante «Vista celular», abajo a la izquierda muestra la maqueta dentro de un marco de teléfono de 390 × 844 px, para presentarla sin abrir las herramientas del navegador. Se cierra con «Cerrar» o Esc. En un teléfono real el botón no aparece.
+
+## Versión 5: rediseño visual (09-12-2026)
+
+La versión 5 está en la carpeta `v5/`. Tiene los mismos datos, flujos y perfiles que la v4; solo cambia la presentación.
+Respeta el banner GEFA, el verde institucional #064928 y los mínimos del Estado del eje 03 de `coipo_marco_normativo`
+(DIS-02, DIS-03 y F-04): texto base de 16 px, interlineado 1,5, enlaces subrayados y contraste AA, verificado en los modos claro y oscuro.
+
+| Cambio | Motivo |
+|---|---|
+| Inicio del encargado y del administrador: la flota se muestra por patente, agrupada por su estado de hoy (disponibles, en terreno, en taller, fuera de servicio o de uso exclusivo); cada patente abre la hoja de vida | El encargado ve el estado del patio sin entrar a «Flota» |
+| Junto a la flota, «Para hoy y mañana»: salidas por asignar, entregar y recibir, novedades mecánicas y documentos por renovar, cada una con su botón | Reúne en un panel las tareas que antes estaban repartidas en seis tarjetas |
+| Los accesos a los módulos pasan de tarjetas iguales a una lista con enlace, descripción y número de pendientes | Menos peso visual; los pendientes del día quedan primero |
+| Saludo sin degradado ni rótulo en mayúsculas, con la fecha completa | Sobriedad y lectura |
+| Tipografía Atkinson Hyperlegible Next (texto) y Mono (patentes y folios) | Familia diseñada para la máxima legibilidad |
+| Texto base de 15 a 16 px; ningún texto bajo 13 px | DIS-03 |
+| Encabezados de tabla, rótulos de ficha y franja de maqueta sin mayúsculas forzadas | Lenguaje claro y lectura |
+| Botón principal y pestaña activa en #064928; superficies con borde en vez de sombra | Identidad institucional, sin decoración |
+| En teléfono, «Para hoy y mañana» va antes que la flota | Primero lo que hay que hacer |
+
+Archivos: `v5/index.html` (la capa de diseño está en `<style id="rediseno-v5">` y el nuevo Inicio, en `vHoy()` y `postPatio()`).
 
 ## Versión 4: cambios derivados de la auditoría del ERS (10-11-2026)
 
